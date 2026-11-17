@@ -1,4 +1,7 @@
 #!/bin/bash -e
+# reconfigure: yes
+# reconfigure-title: Znuny
+# reconfigure-description: Change the root@localhost administrator password.
 # Set the Znuny administrator password.
 
 . /etc/default/inithooks

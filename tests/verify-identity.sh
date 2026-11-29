@@ -174,8 +174,14 @@ grep -Fxq 'Pin: release n=trixie-backports' "$backports_pin" ||
     fail 'backports preference does not pin the codename field'
 grep -Fxq 'Pin-Priority: 500' "$backports_pin" ||
     fail 'backports preference has the wrong priority'
-grep -Fq -- '--target-release trixie-backports otrs2' "$repo_root/conf.d/main" ||
-    fail 'build does not explicitly select the backports Znuny package'
+grep -Fq 'znuny_deb=/tmp/otrs2_6.5.24-1~bpo13+1_all.deb' "$repo_root/conf.d/main" ||
+    fail 'build does not select the released Znuny package'
+grep -Fq 'znuny_sha256=2d3304ff595eacf4455eda135dd722c000dc932673c1a50c4fb77a0cd9c80874' "$repo_root/conf.d/main" ||
+    fail 'released Znuny package checksum is missing'
+grep -Fq 'sha256sum --check --status' "$repo_root/conf.d/main" ||
+    fail 'build does not verify the released Znuny package'
+grep -Fq -- '--target-release trixie-backports "$znuny_deb"' "$repo_root/conf.d/main" ||
+    fail 'build does not install the verified Znuny package with backports dependencies'
 [[ $(grep -Fc -- '--target-release trixie-backports' \
     "$repo_root/overlay/usr/local/sbin/turnkey-znuny-update") == 2 ]] ||
     fail 'updater dry-run/apply does not stay on trixie-backports'

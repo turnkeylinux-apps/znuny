@@ -4,4 +4,9 @@
 . /etc/default/inithooks
 
 [ -e "$INITHOOKS_CONF" ] && . "$INITHOOKS_CONF"
-"$INITHOOKS_PATH/bin/znuny.py" --pass="$APP_PASS"
+marker=/var/lib/turnkey-znuny/generated-preseed
+generated=
+[ ! -f "$marker" ] || generated=yes
+"$INITHOOKS_PATH/bin/znuny.py" --pass="$APP_PASS" --email="$APP_EMAIL" \
+    --auto-run="$AUTO_RUN" --generated-preseed="$generated"
+rm -f "$marker"

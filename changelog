@@ -1,3 +1,11 @@
+turnkey-znuny-19.1 (1) turnkey; urgency=medium
+
+  * Ask for a support email address during first boot so agent replies use a
+    sender accepted by Znuny. Preserve any sender already configured by an
+    administrator.
+
+ -- TurnKey Linux release engineering <release@turnkeylinux.org>  Sun, 29 Nov 2026 00:00:00 +0000
+
 turnkey-znuny-19.0.3 (1) turnkey; urgency=medium
 
   * Highlights:

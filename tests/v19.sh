@@ -83,8 +83,8 @@ perl -I/usr/share/otrs/Custom -I/usr/share/otrs/Kernel/cpan-lib \
 test "$(awk -F= '$1 == "installed_version" {print $2}' "$source_record")" = \
     "$installed" || fail 'source record does not match installed version'
 grep -Fxq 'VERSION_CODENAME=trixie' /etc/os-release || fail 'not Debian Trixie'
-grep -Eq '^turnkey-znuny-19\.0' /etc/turnkey_version ||
-    fail 'appliance release identity is not turnkey-znuny-19.0'
+grep -Eq '^turnkey-znuny-19\.(0|1)([.[:space:]]|$)' /etc/turnkey_version ||
+    fail 'appliance release identity is not turnkey-znuny-19.0 or 19.1'
 grep -q '\[20regen-znuny-secrets\] successfully completed' /var/log/inithooks.log ||
     fail 'Znuny secret regeneration did not complete'
 grep -q '\[40znuny\] successfully completed' /var/log/inithooks.log ||

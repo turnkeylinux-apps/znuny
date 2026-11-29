@@ -1,0 +1,8 @@
+#!/bin/bash -e
+# Distinguish the generic headless preseed from administrator-supplied values.
+. /etc/default/inithooks
+[ -z "$_TURNKEY_INIT" ] || exit 0
+if [ ! -e "$INITHOOKS_CONF" ]; then
+    install -d -m 0755 /var/lib/turnkey-znuny
+    : > /var/lib/turnkey-znuny/generated-preseed
+fi

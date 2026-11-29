@@ -1,4 +1,5 @@
 #!/bin/bash -e
+# reconfigure: no
 # Distinguish the generic headless preseed from administrator-supplied values.
 . /etc/default/inithooks
 [ -z "$_TURNKEY_INIT" ] || exit 0

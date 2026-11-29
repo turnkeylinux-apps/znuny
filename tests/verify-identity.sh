@@ -47,7 +47,7 @@ allowed_otrs_hit() {
             [[ $value == "use lib '/usr/share/otrs';" ]] && return 0
             ;;
         overlay/usr/lib/inithooks/firstboot.d/20regen-znuny-secrets)
-            [[ $value =~ otrs2|/etc/otrs|--user=otrs ]] && return 0
+            [[ $value =~ otrs2|/etc/otrs|--user=otrs|/run/otrs|/usr/share/otrs/bin/otrs\.Daemon\.pl|runuser[[:space:]]-u[[:space:]]otrs ]] && return 0
             ;;
         overlay/usr/local/sbin/turnkey-znuny-update)
             [[ $value =~ otrs2|/usr/share/otrs|runuser[[:space:]]-u[[:space:]]otrs|otrs\.Console\.pl|otrs\.Daemon\.pl ]] && return 0
@@ -76,6 +76,8 @@ run_self_test() {
         "'/usr/share/otrs/bin/otrs.Console.pl'" || fail 'console allowlist rejected'
     allowed_otrs_hit overlay/usr/lib/inithooks/bin/znuny-sender.pl 1 \
         "use lib '/usr/share/otrs';" || fail 'Znuny module path allowlist rejected'
+    allowed_otrs_hit overlay/usr/lib/inithooks/firstboot.d/20regen-znuny-secrets 1 \
+        'daemon=/usr/share/otrs/bin/otrs.Daemon.pl' || fail 'daemon path allowlist rejected'
     allowed_otrs_hit overlay/var/www/index.cgi 1 \
         'href="https://host/otrs/login.pl"' || fail 'internal route allowlist rejected'
     allowed_otrs_hit README.rst 1 'former ((OTRS)) Community Edition code line' ||
@@ -91,6 +93,8 @@ run_self_test() {
         fail 'stale prompt branding was allowed'
     ! allowed_otrs_hit overlay/usr/lib/inithooks/bin/znuny-sender.pl 1 'TurnKey OTRS' ||
         fail 'stale sender helper branding was allowed'
+    ! allowed_otrs_hit overlay/usr/lib/inithooks/firstboot.d/20regen-znuny-secrets 1 'TurnKey OTRS' ||
+        fail 'stale secrets hook branding was allowed'
     ! allowed_otrs_hit overlay/usr/local/sbin/turnkey-znuny-update 1 \
         'turnkey-otrs-update --check' || fail 'stale updater branding was allowed'
     ! allowed_otrs_hit docs/v19.0-testing.md 1 'OTRS v19 testing' ||

@@ -5,6 +5,8 @@ turnkey-znuny-19.1 (1) turnkey; urgency=medium
     administrator.
   * Build with the verified Debian backports package used by the released
     19.0.5 appliance; keep the signed backports update channel available.
+  * Restart the Znuny daemon after its database password is regenerated, so
+    outgoing mail and scheduled jobs can authenticate after first boot.
 
  -- TurnKey Linux release engineering <release@turnkeylinux.org>  Sun, 29 Nov 2026 00:00:00 +0000
 
